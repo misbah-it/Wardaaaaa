@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Pop the Balloons 🎈</title>
+<style>
+  html, body {
+    margin:0; padding:0;
+    width:100%; height:100%;
+    background: linear-gradient(135deg,#af6565,#fbe8e8,#be6969);
+    font-family:'Segoe UI', Tahoma, Geneva, sans-serif;
+    overflow:hidden;
+    position:relative;
+  }
+
+  /* Floating hearts background */
+  .bg-heart {
+    position:absolute; width:12px; height:12px;
+    background:#f1d5d5; transform:rotate(45deg);
+    border-radius:2px;
+    animation: floatBg 6s infinite ease-in-out;
+    opacity:0.6;
+  }
+  .bg-heart::before, .bg-heart::after {
+    content:""; position:absolute; width:12px; height:12px;
+    background:inherit; border-radius:50%;
+  }
+  .bg-heart::before { top:-6px; left:0; }
+  .bg-heart::after { left:-6px; top:0; }
+  @keyframes floatBg { 0%,100% {transform:translateY(0) rotate(45deg);} 50%{transform:translateY(-30px) rotate(45deg);} }
+
+  /* Instruction text */
+  .instruction {
+    position:absolute; top:30px; width:100%;
+    text-align:center; font-size:24px;
+    color:#5d4037; text-shadow:1px 1px 2px #fff;
+  }
+
+  /* Balloon style */
+  .balloon {
+    position:absolute; width:80px; height:100px;
+    border-radius:50%; cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    color:#fff; font-weight:bold; font-size:14px;
+    user-select:none; transition: transform 0.3s, opacity 0.3s;
+  }
+  .balloon:after {
+    content:''; position:absolute; bottom:-20px; left:50%;
+    width:2px; height:20px; background:#555; transform:translateX(-50%);
+  }
+
+  /* Balloon message */
+  .message {
+    position:absolute; font-size:20px; font-weight:bold;
+    color:#5d4037; text-align:center; opacity:0;
+    transition: opacity 0.5s;
+  }
+
+</style>
+</head>
+<body>
+
+<!-- Background hearts -->
+<div class="bg-heart" style="top:10%; left:10%;"></div>
+<div class="bg-heart" style="top:30%; left:50%;"></div>
+<div class="bg-heart" style="top:60%; left:30%;"></div>
+<div class="bg-heart" style="top:80%; left:70%;"></div>
+<div class="bg-heart" style="top:50%; left:20%;"></div>
+<div class="bg-heart" style="top:20%; left:80%;"></div>
+
+<!-- Instruction -->
+<div class="instruction">Pop the balloons to see what you are to me ❤️</div>
+
+<script>
+  const balloonData = [
+    {color:'#ff4d6d', message:'My Sunshine 🌞'},
+    {color:'#ff758f', message:'My Cupcake 🧁'},
+    {color:'#c9184a', message:'My Rainbow 🌈'},
+    {color:'#ffb3c1', message:'My Spark ✨'},
+    {color:'#fa6984', message:'My Joy 😄'},
+    {color:'#f76f91', message:'My Laughter 😂'},
+    {color:'#ff9bb3', message:'My Guria 💖'}
+  ];
+
+  const balloons = [];
+  const messages = [];
+  const startX = 100, startY = 200, xGap = 120, yGap = 30;
+
+  balloonData.forEach((b, i) => {
+    const balloon = document.createElement('div');
+    balloon.className = 'balloon';
+    balloon.style.background = b.color;
+    balloon.style.left = startX + i*xGap + 'px';
+    balloon.style.top = startY + i*yGap + 'px';
+    balloon.innerText = 'Pop Me!';
+    document.body.appendChild(balloon);
+    balloons.push(balloon);
+
+    const msg = document.createElement('div');
+    msg.className = 'message';
+    msg.innerText = b.message;
+    msg.style.left = balloon.style.left;
+    msg.style.top = (parseInt(balloon.style.top)-60)+'px';
+    document.body.appendChild(msg);
+    messages.push(msg);
+  });
+
+  let current = 0;
+  function activateBalloon(index){
+    if(index >= balloons.length){
+      // All popped, navigate after 2s
+      setTimeout(()=>{ window.location.href = "surprise.html"; },2000);
+      return;
+    }
+    const balloon = balloons[index];
+    balloon.style.pointerEvents = 'auto';
+    balloon.addEventListener('click', function handler(){
+      balloon.style.opacity = 0;
+      balloon.style.pointerEvents = 'none';
+      messages[index].style.opacity = 1;
+      balloon.removeEventListener('click', handler);
+      setTimeout(()=>{
+        messages[index].style.opacity = 0;
+        activateBalloon(index+1);
+      },2000);
+    });
+  }
+
+  activateBalloon(0);
+</script>
+
+</body>
+</html>

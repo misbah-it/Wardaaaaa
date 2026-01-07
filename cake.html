@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Celebrate WARDAH's Birthday 🎂</title>
+<style>
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #af6565, #fbe8e8, #be6969);
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+    text-align: center;
+}
+
+/* ===== TITLE ===== */
+.title {
+    margin-top: 30px;
+    font-size: 36px;
+    color: #995b5b;
+    text-shadow: 0 0 5px #e5a2ac, 0 0 10px #d8c5c5;
+}
+
+/* ===== FLOATING HEARTS ===== */
+.small-heart {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: #f3b6b6;
+    transform: rotate(45deg);
+    border-radius: 3px;
+    animation: floatSmall 6s infinite ease-in-out, blinkSmall 4s infinite;
+}
+.small-heart::before,
+.small-heart::after {
+    content: "";
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: #d46b84;
+    border-radius: 50%;
+}
+.small-heart::before { top: -6px; }
+.small-heart::after { left: -6px; }
+@keyframes floatSmall {0%,100%{transform:translateY(0) rotate(45deg);}50%{transform:translateY(-25px) rotate(45deg);}}
+@keyframes blinkSmall {0%,100%{opacity:0.8;}50%{opacity:1;}}
+
+/* ===== CAKE ===== */
+#cake-container {position: relative; display: flex; justify-content: center; align-items: center; height: 65vh;}
+.cake {position: relative; display: inline-block;}
+.layer {border-radius: 15px; margin: -10px auto 0; position: relative; overflow: hidden; text-align: center; font-weight: bold; color: #fff; text-shadow:1px 1px 3px #3a3737; box-shadow:0 0 15px rgba(255,255,255,0.3);}
+.layer1 { width: 250px; height: 80px; background: #d47f7f; }
+.layer2 { width: 180px; height: 60px; background: #b38787; }
+.layer3 { width: 120px; height: 50px; background: #a14f4f; }
+
+/* Sprinkles */
+.sprinkle { position:absolute; width:6px; height:6px; border-radius:50%; animation:bounce 3s infinite ease-in-out alternate; }
+.sprinkle1 { top:10px; left:20px; background:#f35656; }
+.sprinkle2 { top:15px; left:50px; background:#ddd393; }
+.sprinkle3 { top:10px; left:30px; background:#4dff88; }
+.sprinkle4 { top:12px; left:80px; background:#4dc3ff; }
+.sprinkle5 { top:15px; left:60px; background:#ff4dd0; }
+.sprinkle6 { top:20px; left:100px; background:#ffd24d; }
+@keyframes bounce {0%{transform:translateY(0);}50%{transform:translateY(-2px);}100%{transform:translateY(0);}}
+
+/* Candles */
+.candle {width:14px;height:40px;background:#d8cdcd;position:absolute;border-radius:4px;cursor:pointer;box-shadow:0 0 5px #ce8c8c;}
+.candle1 { left:70px; top:-45px; }
+.candle2 { left:165px; top:-45px; }
+/* Flame */
+.flame {width:8px; height:12px; background:orange; position:absolute; top:-12px; left:3px; border-radius:50%; box-shadow:0 0 8px yellow,0 0 15px orange; animation:flicker 0.3s infinite;}
+@keyframes flicker {0%{opacity:1;transform:scale(1) translateY(0);}50%{opacity:0.7;transform:scale(1.1) translateY(-1px);}100%{opacity:1;transform:scale(1) translateY(0);}}
+
+/* Instructions */
+.instruction { margin-top:30px; font-size:22px; color:#d3c9c9; text-shadow:1px 1px 3px #000; }
+
+/* Firework hearts */
+.fire-heart{position:absolute;width:8px;height:8px;background:#d46b84;transform:rotate(45deg);animation:explode 1.5s ease-out forwards;pointer-events:none;}
+.fire-heart::before,.fire-heart::after{content:"";position:absolute;width:8px;height:8px;background:#d46b84;border-radius:50%;}
+.fire-heart::before{top:-4px;} .fire-heart::after{left:-4px;}
+@keyframes explode{from{transform:translate(0,0) scale(1) rotate(45deg);opacity:1;}to{transform:translate(var(--x),var(--y)) scale(0.6) rotate(45deg);opacity:0;}}
+</style>
+<body>
+
+<h1 class="title">🎉 Let's Celebrate WARDAH's Birthday 🎉</h1>
+
+<!-- RANDOM FLOATING HEARTS -->
+<div class="small-heart" style="top:10%; left:25%;"></div>
+<div class="small-heart" style="top:40%; left:80%;"></div>
+<div class="small-heart" style="top:60%; left:15%;"></div>
+<div class="small-heart" style="top:75%; left:50%;"></div>
+<div class="small-heart" style="top:20%; left:70%;"></div>
+<div class="small-heart" style="top:50%; left:30%;"></div>
+<div class="small-heart" style="top:30%; left:60%;"></div>
+
+<!-- CAKE -->
+<div id="cake-container">
+    <div class="cake">
+        <div class="layer layer3"><div class="sprinkle sprinkle1"></div><div class="sprinkle sprinkle2"></div></div>
+        <div class="layer layer2"><div class="sprinkle sprinkle3"></div><div class="sprinkle sprinkle4"></div></div>
+        <div class="layer layer1"><div class="sprinkle sprinkle5"></div><div class="sprinkle sprinkle6"></div></div>
+
+        <!-- CANDLES -->
+        <div class="candle candle1"><div class="flame"></div></div>
+        <div class="candle candle2"><div class="flame"></div></div>
+    </div>
+</div>
+
+<p class="instruction">Click all the candles to celebrate!</p>
+
+<!-- AUDIO -->
+<audio id="music" src="birthday.mp3"></audio>
+
+<script>
+const candles = document.querySelectorAll(".candle");
+const music = document.getElementById("music");
+const instruction = document.querySelector(".instruction");
+let blown = 0;
+
+candles.forEach(candle=>{
+    const flame = candle.querySelector(".flame");
+    candle.addEventListener("click",()=>{
+        flame.style.display="none";
+        blown++;
+        if(blown===1) music.play();
+        if(blown===candles.length){
+            instruction.textContent="🎉 All candles blown! Celebrate! 🎉";
+            startFireworks();
+            // Navigate to tree.html after 4 seconds
+            setTimeout(()=>{ window.location.href="tree.html"; },4000);
+        }
+    });
+});
+
+// Firework Hearts
+function heartFirework(){
+    const centerX=Math.random()*window.innerWidth;
+    const centerY=Math.random()*window.innerHeight/2;
+    for(let i=0;i<35;i++){
+        const h=document.createElement("div");
+        h.className="fire-heart";
+        const size=6+Math.random()*6;
+        h.style.width=size+"px";
+        h.style.height=size+"px";
+        const angle=Math.random()*Math.PI*2;
+        const distance=70+Math.random()*50;
+        h.style.left=centerX+"px";
+        h.style.top=centerY+"px";
+        h.style.setProperty("--x",Math.cos(angle)*distance+"px");
+        h.style.setProperty("--y",Math.sin(angle)*distance+"px");
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(),1800);
+    }
+}
+
+// Automatic fireworks
+function startFireworks(){ setInterval(heartFirework,1800); }
+</script>
+</body>
+</html>

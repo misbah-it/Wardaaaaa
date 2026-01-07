@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Gift 🎁 - Tree of Hearts 🌸</title>
+<style>
+/* ===== FULL PAGE BACKGROUND ===== */
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg,#af6565,#fbe8e8,#be6969);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ===== FLOATING HEARTS BACKGROUND ===== */
+.bg-heart {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: #f1d5d5;
+  transform: rotate(45deg);
+  border-radius: 2px;
+  animation: floatBg 6s infinite ease-in-out;
+  opacity: 0.6;
+}
+.bg-heart::before, .bg-heart::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: inherit;
+  border-radius: 50%;
+}
+.bg-heart::before { top:-6px; left:0; }
+.bg-heart::after { left:-6px; top:0; }
+@keyframes floatBg {
+  0%,100% { transform: translateY(0) rotate(45deg); }
+  50% { transform: translateY(-30px) rotate(45deg); }
+}
+
+/* ===== MESSAGE CARD ===== */
+.message-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 350px;
+  padding: 25px;
+  border: 3px dotted #d46b84;
+  border-radius: 20px;
+  background: rgba(230, 191, 191, 0.9);
+  color: #5d4037;
+  font-size: 17px;
+  line-height: 1.6;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  animation: cardAnim 2s ease forwards, floatCard 4s ease-in-out infinite alternate;
+  z-index: 10;
+}
+@keyframes cardAnim {
+  0% { opacity:0; transform: translate(-50%, -60%); }
+  100% { opacity:1; transform: translate(-50%, -50%); }
+}
+@keyframes floatCard {
+  0% { transform: translate(-50%, -50%); }
+  50% { transform: translate(-50%, -52%); }
+  100% { transform: translate(-50%, -50%); }
+}
+
+/* ===== HUTS ===== */
+.hut {
+  position: absolute;
+  bottom: 20px;
+  width: 60px;
+  height: 50px;
+  background: #db778e;
+  border-radius: 5px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+.hut::before {
+  content:'';
+  position:absolute;
+  top:-25px;
+  left:0;
+  width:0;
+  height:0;
+  border-left:30px solid transparent;
+  border-right:30px solid transparent;
+  border-bottom:25px solid #bb4265;
+}
+
+/* ===== FIREWORK HEARTS ===== */
+.fire-heart {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: #b6485c;
+  transform: rotate(45deg);
+  animation: explode 1.5s ease-out forwards;
+}
+@keyframes explode {
+  from { transform: translate(0,0) scale(1) rotate(45deg); opacity:1; }
+  to { transform: translate(var(--x), var(--y)) scale(0) rotate(45deg); opacity:0; }
+}
+
+/* ===== PULSING HEART LEAVES ===== */
+.leaf {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  background: #fa6984;
+  transform: rotate(45deg);
+  border-radius: 2px;
+  animation: pulse 2s infinite ease-in-out;
+}
+.leaf::before, .leaf::after {
+  content: "";
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  background: inherit;
+  border-radius: 50%;
+}
+.leaf::before { top: -8px; left: 0; }
+.leaf::after { left: -8px; top: 0; }
+@keyframes pulse {
+  0%,100% { transform: rotate(45deg) scale(1); }
+  50% { transform: rotate(45deg) scale(1.1); }
+}
+
+/* ===== CANOPY HEART CONTAINER ===== */
+.canopy {
+  position: absolute;
+  width: 250px;
+  height: 250px;
+}
+
+/* Music Player Hidden */
+audio { display:none; }
+</style>
+</head>
+<body>
+
+<!-- Floating background hearts -->
+<div class="bg-heart" style="top:10%; left:10%;"></div>
+<div class="bg-heart" style="top:30%; left:50%;"></div>
+<div class="bg-heart" style="top:60%; left:30%;"></div>
+<div class="bg-heart" style="top:80%; left:70%;"></div>
+<div class="bg-heart" style="top:50%; left:20%;"></div>
+<div class="bg-heart" style="top:20%; left:80%;"></div>
+
+<!-- Message Card -->
+<div class="message-card">
+  <p>You made my life like it’s always spring 🌸. There is no sorrow when you came into my life. You always support me through my hard times, you understand all my struggles. <br><br>
+  You always make me feel I have someone to share with. You treated me as a priority ❤️. You embraced my mood swings, never gave up on me, and always showed your care ❤️🌸.</p>
+</div>
+
+<!-- Top-left heart canopy -->
+<div class="canopy" id="canopy1" style="top:30px; left:50px;"></div>
+<!-- Bottom-right heart canopy -->
+<div class="canopy" id="canopy2" style="bottom:50px; right:50px;"></div>
+
+<!-- Huts at bottom -->
+<div class="hut" style="left:50px;"></div>
+<div class="hut" style="left:130px;"></div>
+<div class="hut" style="left:210px;"></div>
+<div class="hut" style="left:290px;"></div>
+
+<!-- Music -->
+<audio id="music" src="birthday.mp3" autoplay loop></audio>
+
+<script>
+/* ===== HEARTS CREATION ===== */
+function createHearts(containerId, total){
+  const container = document.getElementById(containerId);
+  for(let i=0;i<total;i++){
+    const leaf = document.createElement('div');
+    leaf.className='leaf';
+    const t = Math.random()*2*Math.PI;
+    const x = 125 + 100*(16*Math.pow(Math.sin(t),3))/16;
+    const y = 125 - 100*(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))/16;
+    leaf.style.left = x + Math.random()*20 -10 + 'px';
+    leaf.style.top = y + Math.random()*20 -10 + 'px';
+    const colors = ['#ff4d6d','#ff758f','#c9184a','#ffb3c1'];
+    leaf.style.background = colors[Math.floor(Math.random()*colors.length)];
+    leaf.style.animationDelay = Math.random()*2+'s';
+    container.appendChild(leaf);
+  }
+}
+createHearts('canopy1', 100);
+createHearts('canopy2', 100);
+
+/* ===== HEART FIREWORKS ===== */
+function heartFirework(){
+  const centerX = Math.random()*window.innerWidth;
+  const centerY = Math.random()*(window.innerHeight/2);
+  for(let i=0;i<30;i++){
+    const h = document.createElement('div');
+    h.className='fire-heart';
+    h.style.width='8px';
+    h.style.height='8px';
+    const angle = Math.random()*Math.PI*2;
+    const distance = 50+Math.random()*50;
+    h.style.left = centerX+'px';
+    h.style.top = centerY+'px';
+    h.style.setProperty('--x', Math.cos(angle)*distance+'px');
+    h.style.setProperty('--y', Math.sin(angle)*distance+'px');
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),1500);
+  }
+}
+setInterval(heartFirework,1000);
+</script>
+
+</body>
+</html>
